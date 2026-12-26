@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My Tyrone vs Cops mods and a searchable IL2CPP method list.">
+  <title>Tyrone vs Cops Modding</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/methods.js"></script>
+  <script defer src="assets/reference.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#top">TYRONE VS COPS</a>
+    <nav aria-label="Main navigation">
+      <a href="#guide">Guide</a>
+      <a href="#reference">Methods</a>
+      <a href="#mods">Mods</a>
+    </nav>
+  </header>
+  <main id="top">
+    <h1>Tyrone vs Cops mods</h1>
+    <p>A place for my Tyrone vs Cops mods and anything I find useful while making them.</p>
+    <section id="mods">
+      <h2>Downloads</h2>
+      <div class="download-grid">
+        <a class="download blue" href="downloads/Tyrone-BepInEx-794-Windows-x64.zip" download>
+          <strong>BepInEx for Tyrone vs Cops</strong>
+          <span>Windows x64 · 6.0.0-be.794</span>
+          <span>Everything you need to get BepInEx running.</span>
+          <span class="download-action">Download ZIP ↓</span>
+        </a>
+        <a class="download red" href="downloads/ExpandedLobby-0.2.0.zip" download>
+          <strong>Expanded Lobby</strong>
+          <span>Windows x64 · v0.2.0</span>
+          <span>Host bigger lobbies and see the extra players in the club. Still needs testing with more than four players.</span>
+          <span class="download-action">Download ZIP ↓</span>
+        </a>
+        <a class="download red" href="downloads/ImpactDetails-0.2.0.zip" download>
+          <strong>Impact Details</strong>
+          <span>Windows x64 · v0.2.0</span>
+          <span>More gore, bullet marks, muzzle flashes and flying debris. All effects are client-side.</span>
+          <span class="download-action">Download ZIP ↓</span>
+        </a>
+        <a class="download blue" href="downloads/PatrolReinforcements-0.2.4.zip" download>
+          <strong>Patrol Reinforcements (Concept)</strong>
+          <span>Windows x64 / Proton · v0.2.4</span>
+          <span>Mostly just some janky exploding police cars. Patrol waves are off by default because they’re buggy. For co-op, everyone needs the same version.</span>
+          <span class="download-action">Download ZIP ↓</span>
+        </a>
+        <a class="download blue" href="downloads/LowSpec-0.1.1.zip" download>
+          <strong>Low Spec</strong>
+          <span>Windows x64 / Proton · v0.1.1 experimental</span>
+          <span>An attempt to make the game playable on weaker PCs. Reduces texture memory usage and graphics quality. Still needs testing on low-end hardware.</span>
+          <span class="download-action">Download ZIP ↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="guide">
+      <h2>Installing mods</h2>
+      <ol>
+        <li>Right-click the game in Steam and go to <strong>Manage → Browse local files</strong>.</li>
+        <li>Extract the BepInEx ZIP into that folder and launch the game once. The first launch may take a little longer.</li>
+        <li>Close the game, extract whichever mod ZIP you want into the same folder and launch again.</li>
+      </ol>
+      <p>Check <code>BepInEx/LogOutput.log</code> if a mod isn't loading.</p>
+      <details>
+        <summary>Linux / Proton</summary>
+        <p>Add this to the game's Steam launch options.</p>
+        <pre><code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code></pre>
+      </details>
+      <p><a href="https://builds.bepinex.dev/projects/bepinex_be/794/">BepInEx build 794</a> · <a href="https://docs.bepinex.dev/master/articles/user_guide/installation/unity_il2cpp.html">BepInEx install guide</a></p>
+      <h2>Making your own mods</h2>
+      <p>The game uses Unity IL2CPP. BepInEx generates the assemblies you'll need in <code>BepInEx/interop/</code>, and you can patch methods using HarmonyX.</p>
+      <p>I put together a small <a href="downloads/FirstClubMod.zip" download>starter project</a> that logs when the club roster updates. Install the .NET SDK, extract the project, then build it with your game folder as the path.</p>
+      <pre><code>dotnet build -c Release "-p:GameDir=C:\path\to\Tyrone vs Cops"</code></pre>
+      <p>Copy <code>bin/Release/net6.0/FirstClubMod.dll</code> into <code>BepInEx/plugins/</code>. If it works, you'll see <code>Club roster refreshed.</code> in the BepInEx log when you open the club.</p>
+    </section>
+    <section id="reference">
+      <h2>Method reference</h2>
+      <p>A searchable list of methods from the v2.3.1 game assemblies. Handy for finding things to patch.</p>
+      <form class="filters" role="search">
+        <label>Search methods<input id="query" type="search" placeholder="e.g. ClubHud UpdateCard"></label>
+        <label>Game system<select id="area"><option value="">All systems</option></select></label>
+      </form>
+      <div class="reference-header"><p id="method-status" aria-live="polite"></p><a href="downloads/methods.tsv" download>Download TSV ↓</a></div>
+      <div id="method-results" class="method-results"></div>
+      <div class="pagination"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div>
+      <noscript><p>Download the TSV to browse the method reference offline.</p></noscript>
+    </section>
+  </main>
+  <footer><span>Unofficial fan-made mods</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
